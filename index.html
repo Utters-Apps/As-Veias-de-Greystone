@@ -3,52 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Livro Digital Aprimorado</title>
+    <title>As Veias de Greystone</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <style>
         /* Variáveis de Tema para fácil customização */
         :root {
-            --theme-bg: #f8fafc; --theme-text: #0f172a; --theme-prose: #334155;
-            --theme-ui-bg: rgba(248, 250, 252, 0.8); --theme-ui-hover: #e2e8f0; --theme-border: #cbd5e1;
-            --theme-accent: #0891b2; --theme-accent-hover: #0e7490;
+            --theme-bg: #fef9f3; --theme-text: #2c251f; --theme-prose: #4a413a;
+            --theme-ui-bg: rgba(254, 249, 243, 0.95); --theme-ui-hover: #f3e9d8; --theme-border: #e2d2b5;
+            --theme-accent: #c084fc; --theme-accent-hover: #a855f7;
         }
         html.dark {
-            --theme-bg: #0f172a; --theme-text: #f8fafc; --theme-prose: #94a3b8;
-            --theme-ui-bg: rgba(15, 23, 42, 0.8); --theme-ui-hover: #334155; --theme-border: #475569;
+            --theme-bg: #111827; --theme-text: #f3f4f6; --theme-prose: #d1d5db;
+            --theme-ui-bg: rgba(17, 24, 39, 0.95); --theme-ui-hover: #374151; --theme-border: #4b5563;
         }
         html.sepia {
-            --theme-bg: #fbf0d9; --theme-text: #5c4833; --theme-prose: #5c4833;
-            --theme-ui-bg: rgba(251, 240, 217, 0.8); --theme-ui-hover: #e9dec9; --theme-border: #d8c9a8;
+            --theme-bg: #f5e4c6; /* Fundo mais suave e quente */
+            --theme-text: #5c4833; /* Texto marrom mais rico */
+            --theme-prose: #5c4833;
+            --theme-ui-bg: rgba(245, 228, 198, 0.95);
+            --theme-ui-hover: #e9dec9;
+            --theme-border: #d8c9a8;
         }
 
         /* Estilos base com variáveis */
         body { font-family: 'Lora', serif; background-color: var(--theme-bg); color: var(--theme-text); transition: background-color 0.5s, color 0.5s; }
         h1, h2, h3, button, .font-ui { font-family: 'Montserrat', sans-serif; }
-        .prose { color: var(--theme-prose); }
+        #book-title { font-family: 'Playfair Display', serif; }
+        .prose p { color: var(--theme-prose); }
         .ui-bg { background-color: var(--theme-ui-bg); }
         .ui-hover:hover { background-color: var(--theme-ui-hover); }
         .ui-border { border-color: var(--theme-border); }
         .accent-bg { background-color: var(--theme-accent); }
         .accent-bg-hover:hover { background-color: var(--theme-accent-hover); }
+        .page-shadow { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05), inset -2px -2px 5px rgba(255,255,255,0.5), inset 2px 2px 5px rgba(0,0,0,0.1); }
+        .dark .page-shadow { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3), 0 4px 6px -2px rgba(0,0,0,0.2), inset -2px -2px 5px rgba(0,0,0,0.3), inset 2px 2px 5px rgba(0,0,0,0.1); }
+        .sepia .page-shadow { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05), inset -2px -2px 5px rgba(255,255,255,0.3), inset 2px 2px 5px rgba(0,0,0,0.1); }
 
-        /* Transição de View */
-        .view-transition { transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out; }
-        .view-hidden { opacity: 0; transform: translateY(20px); pointer-events: none; position: absolute; top: 0; left: 0; right: 0; width: 100%; }
-        .view-visible { opacity: 1; transform: translateY(0); position: relative; }
+
+        /* Separador de cena */
+        .chapter-separator {
+            display: block;
+            text-align: center;
+            font-size: 1.5rem;
+            line-height: 1;
+            margin: 2rem 0;
+            opacity: 0.6;
+        }
         
+        /* Transição de View */
+        .view-transition { transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out; }
+        .view-hidden { opacity: 0; transform: scale(0.95); pointer-events: none; position: absolute; top: 0; left: 0; right: 0; width: 100%; }
+        .view-visible { opacity: 1; transform: scale(1); position: relative; }
+
         /* Cabeçalho que se esconde */
         #main-header { transition: transform 0.3s ease-in-out; }
         .header-hidden { transform: translateY(-100%); }
 
         /* Animações */
-        @keyframes slideInFromRight { 0% { transform: translateX(100%); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
-        @keyframes slideInFromLeft { 0% { transform: translateX(-100%); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
-        .page-turn-next { animation: slideInFromRight 0.5s forwards; }
-        .page-turn-prev { animation: slideInFromLeft 0.5s forwards; }
-
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         .fade-in-up { animation: fadeInUp 0.5s ease-out forwards; }
         
@@ -56,7 +70,7 @@
         #settings-panel { transition: transform 0.3s ease-in-out; }
         .settings-hidden { transform: translateX(100%); }
 
-        /* Barra de rolagem */
+        /* Estilo da barra de rolagem */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--theme-ui-hover); }
         ::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
@@ -75,15 +89,22 @@
                     <p id="progress-text" class="font-ui text-xs sm:text-sm truncate"></p>
                 </div>
                 <div class="w-1/3 text-center">
-                     <h3 id="current-location-title" class="font-bold text-sm sm:text-base truncate"></h3>
+                    <h3 id="current-location-title" class="font-bold text-sm sm:text-base truncate"></h3>
                 </div>
                 <div class="w-1/3 flex justify-end items-center gap-1 sm:gap-2">
                     <button id="settings-btn" class="p-2 rounded-full ui-hover transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings-2"><path d="M20 7h-9"></path><path d="M14 17H5"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg>
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.78 1.28a2 2 0 0 0 .73 2.73l.15.08a2 2 0 0 1 1 1.73v.53a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.78 1.29a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2-0l.43-.25a2 2 0 0 1 1-1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.78-1.28a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.73v-.53a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.78-1.29a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43.25a2 2 0 0 1-1 1.73V4a2 2 0 0 0-2-2z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
                     </button>
                     <button id="fullscreen-toggle" class="p-2 rounded-full ui-hover transition-colors">
-                        <svg id="fullscreen-enter-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 1v4m0 0h-4m4 0l-5-5"></path></svg>
-                        <svg id="fullscreen-exit-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 4h5v5M4 9V4h5m11 11v-5h-5M4 15v5h5"></path></svg>
+                        <svg id="fullscreen-enter-icon" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M8 3H5a2 2 0 0 0-2 2v3m5 0-5-5m11 0h3a2 2 0 0 1 2 2v3m-5 0 5-5m-5 11v3a2 2 0 0 1-2 2H8m0-5 5 5m11-11v3a2 2 0 0 1-2 2h-3m0-5-5 5"/>
+                        </svg>
+                        <svg id="fullscreen-exit-icon" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h6v6m0-6-5 5m0 0-5 5M9 3H3v6m0-6 5 5m6 6v6h6m0-6-5 5m0 0-5-5M9 21H3v-6m0 6 5-5"/>
+                        </svg>
                     </button>
                 </div>
             </div>
@@ -96,17 +117,22 @@
         <div id="cover-view" class="pt-20 sm:pt-24 pb-16 view-transition view-visible">
             <header class="text-center mb-12 transform transition-transform duration-500 hover:scale-105 fade-in-up">
                 <h1 id="book-title" class="text-4xl md:text-5xl font-bold"></h1>
-                <p class="text-lg mt-2 opacity-80">
+                <p class="text-lg mt-2 opacity-80 font-ui">
                     <span id="book-author"></span> - <span id="book-year"></span>
                 </p>
             </header>
-            <main class="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-12 mb-12 fade-in-up" style="animation-delay: 0.2s;">
-                <img id="book-cover" src="https://placehold.co/400x600/5c5c8a/ffffff?text=Sua+Capa" alt="Capa do Livro" class="w-48 md:w-64 rounded-lg shadow-2xl object-cover hover:shadow-cyan-500/30 dark:hover:shadow-cyan-400/30 transform hover:-translate-y-2 transition-all duration-300">
+            <main class="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-16 mb-12 fade-in-up" style="animation-delay: 0.2s;">
+                <img id="book-cover" src="https://img.wattpad.com/cover/401327005-256-k507674.jpg" alt="Capa do Livro" class="w-48 md:w-64 rounded-lg shadow-2xl object-cover hover:shadow-purple-500/30 dark:hover:shadow-purple-400/30 transform hover:-translate-y-2 transition-all duration-300">
                 <div class="flex-1 text-center md:text-left">
-                    <h2 class="text-2xl font-bold border-b-2 ui-border pb-2 mb-4">Descrição</h2>
-                    <p id="book-description" class="text-base leading-relaxed text-justify"></p>
-                    <button id="continue-reading-btn" class="hidden mt-6 accent-bg text-white font-ui py-3 px-8 rounded-lg accent-bg-hover transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center gap-2 mx-auto md:mx-0">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open-check"><path d="M8 2h6a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path><path d="m10 11 2 2 4-4"></path><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20h-2c-1.5 0-2 .5-2 2"></path></svg>
+                    <h2 class="text-2xl font-bold border-b-2 ui-border pb-2 mb-4 font-ui">Sinopse</h2>
+                    <p id="book-description" class="text-base leading-relaxed text-justify mb-4"></p>
+                    <h3 class="text-lg font-bold mb-2 font-ui">Gêneros</h3>
+                    <div id="book-genres" class="flex flex-wrap justify-center md:justify-start gap-2 mb-6"></div>
+                    <button id="continue-reading-btn" class="hidden mt-6 accent-bg text-white font-ui py-3 px-8 rounded-full accent-bg-hover transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center gap-2 mx-auto md:mx-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                        </svg>
                         Continuar Lendo
                     </button>
                 </div>
@@ -116,16 +142,18 @@
 
         <!-- Visão do Capítulo -->
         <div id="chapter-view" class="pt-20 sm:pt-24 pb-28 view-transition view-hidden">
-             <header class="mb-8 flex justify-start">
-                <button id="back-button" class="flex items-center gap-2 bg-stone-700 text-white py-2 px-4 rounded-lg hover:bg-stone-800 dark:bg-gray-600 dark:hover:bg-gray-500 transition-colors duration-300 transform hover:scale-105 shadow-md">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open-text"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path><path d="M10 12h8"></path><path d="M10 18h6"></path><path d="M10 6h9"></path></svg>
-                    Sumário
+            <header class="mb-8 flex justify-start">
+                <button id="back-button" class="flex items-center gap-2 py-2 px-4 rounded-full ui-hover transition-colors duration-300 transform hover:scale-105 shadow-md font-ui">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                    Sobre o Livro
                 </button>
             </header>
             <main>
-                <h2 id="chapter-title" class="text-3xl sm:text-4xl font-bold ui-border border-b-2 pb-3 mb-8"></h2>
+                <h2 id="chapter-title" class="text-3xl sm:text-4xl font-bold ui-border border-b-2 pb-3 mb-8 font-ui"></h2>
                 <article id="chapter-content-wrapper" class="relative">
-                     <div id="chapter-content" class="prose max-w-none text-justify"></div>
+                    <div id="chapter-content" class="prose max-w-none text-justify"></div>
                 </article>
             </main>
         </div>
@@ -134,47 +162,61 @@
     <!-- Footer de Navegação Fixo -->
     <footer id="chapter-nav-footer" class="hidden fixed bottom-0 left-0 right-0 ui-bg backdrop-blur-sm z-40 shadow-[0_-2px_5px_rgba(0,0,0,0.1)]">
         <div class="max-w-4xl mx-auto p-3 flex justify-between items-center font-ui">
-            <button id="prev-chapter-btn" class="flex items-center gap-2 py-2 px-4 rounded-lg ui-hover transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"></path></svg>
+            <button id="prev-chapter-btn" class="flex items-center gap-2 py-2 px-4 rounded-full ui-hover transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
                 Anterior
             </button>
-            <button id="next-chapter-btn" class="flex items-center gap-2 py-2 px-4 rounded-lg ui-hover transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+            <button id="next-chapter-btn" class="flex items-center gap-2 py-2 px-4 rounded-full ui-hover transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
                 Próximo
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"></path></svg>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
             </button>
-            <button id="finish-btn" class="hidden flex items-center gap-2 py-2 px-4 rounded-lg bg-green-600 text-white hover:bg-green-700 transition-colors duration-300 shadow-lg transform hover:scale-105">
+            <button id="finish-btn" class="hidden flex items-center gap-2 py-2 px-4 rounded-full bg-green-600 text-white hover:bg-green-700 transition-colors duration-300 shadow-lg transform hover:scale-105">
                 Terminar
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check"><path d="M20 6 9 17l-5-5"></path></svg>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6L9 17l-5-5"/>
+                </svg>
             </button>
         </div>
     </footer>
     
     <!-- Botão "Voltar ao Topo" -->
-    <button id="back-to-top" class="hidden fixed bottom-20 right-6 accent-bg text-white p-3 rounded-full shadow-lg accent-bg-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 transition-all duration-300 transform hover:scale-110 z-50">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-up"><path d="m18 15-6-6-6 6"></path></svg>
+    <button id="back-to-top" class="hidden fixed bottom-20 right-6 accent-bg text-white p-3 rounded-full shadow-lg accent-bg-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition-all duration-300 transform hover:scale-110 z-50">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
     </button>
     
     <!-- Painel de Configurações -->
     <div id="settings-panel-overlay" class="hidden fixed inset-0 bg-black/50 z-[59] transition-opacity duration-300"></div>
     <div id="settings-panel" class="fixed top-0 right-0 h-full w-80 max-w-[80vw] ui-bg shadow-2xl z-[60] p-6 settings-hidden">
         <div class="flex justify-between items-center mb-6">
-            <h2 class="text-2xl font-bold">Configurações</h2>
+            <h2 class="text-2xl font-bold font-ui">Configurações</h2>
             <button id="close-settings-btn" class="p-2 rounded-full ui-hover">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
             </button>
         </div>
-        <div class="mb-6"><h3 class="font-bold mb-3">Tema de Leitura</h3><div id="theme-options" class="flex gap-2"></div></div>
-        <div class="mb-6"><h3 class="font-bold mb-2">Tamanho da Fonte</h3><div id="font-size-options" class="flex items-center gap-2"></div></div>
-        <div><h3 class="font-bold mb-2">Espaçamento</h3><div id="line-height-options" class="flex items-center gap-2"></div></div>
+        <div class="mb-6"><h3 class="font-bold mb-3 font-ui">Tema de Leitura</h3><div id="theme-options" class="flex gap-2"></div></div>
+        <div class="mb-6"><h3 class="font-bold mb-2 font-ui">Tamanho da Fonte</h3><div id="font-size-options" class="flex items-center gap-2"></div></div>
+        <div><h3 class="font-bold mb-2 font-ui">Espaçamento</h3><div id="line-height-options" class="flex items-center gap-2"></div></div>
     </div>
     
     <!-- Modal de Conclusão -->
     <div id="completion-modal" class="hidden fixed inset-0 bg-black/70 z-[70] flex items-center justify-center p-4">
         <div class="rounded-xl shadow-2xl p-8 text-center max-w-sm w-full transform transition-all duration-300 scale-95 opacity-0" style="background-color: var(--theme-bg);">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-green-500 mx-auto mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-party-popper"><path d="M5.8 11.3 2 14.12l3.8 2.82"></path><path d="M2.26 14.14 5 16.88 7.76 14.12"></path><path d="M2 14.12 4.74 11.4 7.5 14.12"></path><path d="M2.83 2.83 14.12 14.12"></path><path d="M11.3 5.8l2.82-3.8 2.82 3.8"></path><path d="M14.14 2.26 16.88 5 14.12 7.76"></path><path d="M14.12 2 11.4 4.74 14.12 7.5"></path><path d="m21.14 10.86-7.08-7.08C12.83 2.5 12 2 12 2L2 12c-1.12 1.12-2 2.88-2 2.88l4 4s1.76.88 2.88-2L21.14 10.86z"></path></svg>
-            <h2 class="text-2xl font-bold mb-2">Parabéns!</h2>
+            <svg class="w-16 h-16 text-green-500 mx-auto mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-8.15"/>
+                <path d="m4 12 6 6 12-12"/>
+            </svg>
+            <h2 class="text-2xl font-bold mb-2 font-ui">Parabéns!</h2>
             <p class="opacity-80 mb-6">Você concluiu a leitura de "<span id="modal-book-title"></span>".</p>
-            <button id="close-modal-btn" class="accent-bg text-white font-ui py-2 px-6 rounded-lg accent-bg-hover transition-colors duration-300 w-full">Voltar à Capa</button>
+            <button id="close-modal-btn" class="accent-bg text-white font-ui py-2 px-6 rounded-full accent-bg-hover transition-colors duration-300 w-full">Voltar à Capa</button>
         </div>
     </div>
 
@@ -184,11 +226,12 @@
                 title: "As Veias de Greystone",
                 author: "Gustavo F. P.",
                 year: 2025,
+                genres: ["Romance", "Mistério", "Suspense", "Friendship"],
                 coverImage: "https://img.wattpad.com/cover/401327005-256-k507674.jpg",
                 description: "Greystone é uma cidade que não dorme. Suas ruas ocultam segredos muito antigos, e nas sombras há uma energia invisível que mantém tudo em pé - e que, lentamente, começa a se apagar. Entre becos e olhares desconfiados, existem aqueles que trazem silenciosamente este fardo: seres em parte humanos, em parte demônios, aceitos unicamente porque a cidade ainda precisa deles para existir. Mas até quando essa tênue convivência vai aguentar? Em meio a essa tensão, dois amigos tentam dar sentido a uma realidade em que confiança, medo e lealdade se confundem. E enquanto a noite respira sob Greystone cada vez mais pesada, algo desperta - algo que observa, espera e se alimenta do que vai chegar.",
                 parts: [
                     {
-                        partTitle: "Parte 1: O Despertar",
+                        partTitle: "Parte 1",
                         chapters: [
                             { 
                                 title: "Capítulo 1: Quando a Noite Respira", 
@@ -584,7 +627,7 @@ No clímax da luta, Marek tentou um último truque. Ele direcionou a fonte para 
 
 Willow gritou o nome de Jack com a garganta cortada. "Jack!" E, antes que a tragédia pudesse completar o seu desenho, Jack — numa mistura de humano, de criatura e de vontade — olha para Willow e, com o último fôlego de controle, atira-se na coluna de energia. Mas a diferença aqui: em vez de ser consumido como sacrifício, o corpo de Jack funciona como condutor e trava um elo novo entre a fonte e a pérola.
 
-O resultado não foi o esperado por ninguém. Marek urru, um som de frustração; os rivais recuaram; a energia estabilizou. Jack saiu da coluna cambaleando, agora claramente marcado. Ele teve o rosto molhado com lágrimas — dele ou de Willow, Willow não sabia — e quando seus dedos tocaram o rosto de Willow, havia algo que só os dois entenderiam: um pedido e um perdão.
+O resultado não foi o esperado por ninguém. Marek urrou, um som de frustração; os rivais recuaram; a energia estabilizou. Jack saiu da coluna cambaleando, agora claramente marcado. Ele teve o rosto molhado com lágrimas — dele ou de Willow, Willow não sabia — e quando seus dedos tocaram o rosto de Willow, havia algo que só os dois entenderiam: um pedido e um perdão.
 
 No fim, a câmara ficou em silêncio. Os rivais fugiram — ou foram dispersos — e Marek, derrotado por uma vitória que não era dele, deixou a caverna em sombras, amaldiçoando, prometendo retorno. A fonte havia mudado: não havia sido "restaurada" da maneira antiga; algo novo estava instaurado. A pérola de Willow havia aceitado um laço diferente: havia curtida uma ferida viva que agora queimava no peito de Jack.
 
@@ -614,7 +657,9 @@ A história não terminou ali. Só ganhou outro passo — mais incerto, mais hum
                             }
                         ]
                     },
-                    { partTitle: "Parte 2: A Jornada", chapters: [] }
+                    { partTitle: "Parte 2",
+                        chapters: [], // Conteúdo da Parte 2 (ainda será escrito)
+                        isComingSoon: true
                 ]
             };
 
@@ -624,7 +669,7 @@ A história não terminou ali. Só ganhou outro passo — mais incerto, mais hum
             let currentProgress = { part: null, chapter: null };
             let totalChapters = 0;
             let lastScrollY = window.scrollY;
-            
+
             const ui = {
                 html: document.documentElement,
                 header: document.getElementById('main-header'),
@@ -634,7 +679,7 @@ A história não terminou ali. Só ganhou outro passo — mais incerto, mais hum
                 locationTitle: document.getElementById('current-location-title'),
                 coverView: document.getElementById('cover-view'),
                 chapterView: document.getElementById('chapter-view'),
-                book: { title: document.getElementById('book-title'), author: document.getElementById('book-author'), year: document.getElementById('book-year'), cover: document.getElementById('book-cover'), description: document.getElementById('book-description') },
+                book: { title: document.getElementById('book-title'), author: document.getElementById('book-author'), year: document.getElementById('book-year'), cover: document.getElementById('book-cover'), description: document.getElementById('book-description'), genres: document.getElementById('book-genres') },
                 tocContainer: document.getElementById('toc-container'),
                 chapter: { title: document.getElementById('chapter-title'), content: document.getElementById('chapter-content'), navFooter: document.getElementById('chapter-nav-footer') },
                 buttons: {
@@ -651,15 +696,15 @@ A história não terminou ali. Só ganhou outro passo — mais incerto, mais hum
                     lineHeightOptions: document.getElementById('line-height-options'),
                 }
             };
-            
+
             const settingsConfig = {
-                themes: [{ id: 'light', name: 'Claro', color: '#f8fafc' }, { id: 'dark', name: 'Escuro', color: '#0f172a' }, { id: 'sepia', name: 'Sépia', color: '#fbf0d9' }],
+                themes: [{ id: 'light', name: 'Claro', color: '#fef9f3' }, { id: 'dark', name: 'Escuro', color: '#111827' }, { id: 'sepia', name: 'Sépia', color: '#f5e4c6' }],
                 fontSizes: [{ id: 'prose-sm', name: 'P' }, { id: 'prose-base', name: 'M' }, { id: 'prose-lg', name: 'G' }, { id: 'prose-xl', name: 'XG' }],
                 lineHeights: [{ id: 'leading-normal', name: '1' }, { id: 'leading-relaxed', name: '2' }, { id: 'leading-loose', name: '3' }]
             };
-            
+
             let appSettings = {};
-            
+
             const saveSettings = () => localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(appSettings));
 
             const applySettings = () => {
@@ -677,12 +722,17 @@ A história não terminou ali. Só ganhou outro passo — mais incerto, mais hum
             };
             
             const loadSettings = () => {
-                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS)) || {};
-                appSettings = {
-                    theme: saved.theme || 'light',
-                    fontSize: saved.fontSize || 'prose-base',
-                    lineHeight: saved.lineHeight || 'leading-relaxed'
-                };
+                try {
+                    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS));
+                    appSettings = {
+                        theme: saved?.theme || 'light',
+                        fontSize: saved?.fontSize || 'prose-base',
+                        lineHeight: saved?.lineHeight || 'leading-relaxed'
+                    };
+                } catch (e) {
+                    console.error("Erro ao carregar configurações, usando padrão.", e);
+                    appSettings = { theme: 'light', fontSize: 'prose-base', lineHeight: 'leading-relaxed' };
+                }
                 applySettings();
             };
             
@@ -692,39 +742,35 @@ A história não terminou ali. Só ganhou outro passo — mais incerto, mais hum
                 document.querySelectorAll('[data-setting="lineHeight"]').forEach(el => el.classList.toggle('accent-bg', el.dataset.value === appSettings.lineHeight));
             };
             
-            const toggleSettingsPanel = (show) => {
-                if (show) {
-                    ui.settings.overlay.classList.remove('hidden');
-                    ui.settings.panel.classList.remove('settings-hidden');
-                } else {
-                    ui.settings.overlay.classList.add('hidden');
-                    ui.settings.panel.classList.add('settings-hidden');
-                }
+            const saveProgress = () => {
+                localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(currentProgress));
             };
 
-            const saveProgress = () => localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(currentProgress));
-            const clearProgress = () => localStorage.removeItem(STORAGE_KEY_PROGRESS);
+            const clearProgress = () => {
+                localStorage.removeItem(STORAGE_KEY_PROGRESS);
+            };
 
             const loadProgress = () => {
-                const saved = localStorage.parse(localStorage.getItem(STORAGE_KEY_PROGRESS));
-                if (saved) {
-                    const progress = JSON.parse(saved);
-                    if (progress.part !== null && progress.chapter !== null && bookData.parts[progress.part]?.chapters[progress.chapter]) {
-                        ui.buttons.continueReading.classList.remove('hidden');
-                        ui.buttons.continueReading.dataset.part = progress.part;
-                        ui.buttons.continueReading.dataset.chapter = progress.chapter;
-                    } else {
-                        clearProgress(); // Limpa progresso inválido
+                try {
+                    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS));
+                    if (saved) {
+                        if (saved.part !== null && saved.chapter !== null && bookData.parts[saved.part]?.chapters[saved.chapter]) {
+                            ui.buttons.continueReading.classList.remove('hidden');
+                            ui.buttons.continueReading.dataset.part = saved.part;
+                            ui.buttons.continueReading.dataset.chapter = saved.chapter;
+                            return;
+                        }
                     }
-                } else {
-                    ui.buttons.continueReading.classList.add('hidden');
+                } catch (e) {
+                    console.error("Erro ao carregar progresso, limpando dados.", e);
                 }
+                clearProgress();
             };
 
             const updateProgressUI = () => {
                 if (currentProgress.part === null) {
                     ui.progress.bar.style.width = '0%';
-                    ui.progress.text.textContent = `${totalChapters} capítulos`;
+                    ui.progress.text.textContent = `Total: ${totalChapters} capítulos`;
                     return;
                 }
                 let chaptersRead = bookData.parts.slice(0, currentProgress.part).reduce((acc, p) => acc + p.chapters.length, 0);
@@ -737,225 +783,271 @@ A história não terminou ali. Só ganhou outro passo — mais incerto, mais hum
             const transitionView = (show) => {
                 const toShow = show === 'chapter' ? ui.chapterView : ui.coverView;
                 const toHide = show === 'chapter' ? ui.coverView : ui.chapterView;
-                ui.appContainer.style.height = `${toHide.offsetHeight}px`;
-                toHide.classList.add('view-hidden'); toHide.classList.remove('view-visible');
-                toShow.classList.remove('view-hidden'); toShow.classList.add('view-visible');
-                ui.chapter.navFooter.classList.toggle('hidden', show !== 'chapter');
+                toHide.classList.add('view-hidden');
+                toHide.classList.remove('view-visible');
+                
                 setTimeout(() => {
-                    ui.appContainer.style.height = `${toShow.offsetHeight}px`;
-                    setTimeout(() => ui.appContainer.style.height = '', 400);
-                }, 10);
-            };
-            
-            const findNextChapter = (partIdx, chapterIdx) => {
-                if (chapterIdx < bookData.parts[partIdx].chapters.length - 1) {
-                    return { part: partIdx, chapter: chapterIdx + 1 };
-                }
-                for (let i = partIdx + 1; i < bookData.parts.length; i++) {
-                    if (bookData.parts[i].chapters.length > 0) return { part: i, chapter: 0 };
-                }
-                return null;
+                    toShow.classList.remove('view-hidden');
+                    toShow.classList.add('view-visible');
+                    // Reset scroll to top
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 500); // tempo da transição
+                
+                ui.chapter.navFooter.classList.toggle('hidden', show !== 'chapter');
+                ui.header.classList.toggle('hidden', show !== 'chapter');
+                
+                // For better UX, only show back-to-top button in chapter view
+                ui.buttons.backToTop.classList.toggle('hidden', show !== 'chapter');
             };
 
-            const findPrevChapter = (partIdx, chapterIdx) => {
-                if (chapterIdx > 0) {
-                    return { part: partIdx, chapter: chapterIdx - 1 };
-                }
-                for (let i = partIdx - 1; i >= 0; i--) {
-                    if (bookData.parts[i].chapters.length > 0) return { part: i, chapter: bookData.parts[i].chapters.length - 1 };
-                }
-                return null;
-            };
+            const renderChapter = (partIndex, chapterIndex) => {
+                const part = bookData.parts[partIndex];
+                const chapter = part.chapters[chapterIndex];
 
-            const formatContent = (content) => {
-                const paragraphs = content.split('\n\n');
-                return paragraphs.map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
-            };
-            
-            const showChapter = (partIndex, chapterIndex, direction = 'next') => {
-                const chapter = bookData.parts?.[partIndex]?.chapters?.[chapterIndex];
                 if (!chapter) return;
-                const isFirstLoad = ui.chapterView.classList.contains('view-hidden');
+
                 currentProgress = { part: partIndex, chapter: chapterIndex };
-                
-                if (!isFirstLoad) {
-                    ui.chapter.content.classList.remove('page-turn-next', 'page-turn-prev');
-                    void ui.chapter.content.offsetWidth;
-                    ui.chapter.content.classList.add(direction === 'next' ? 'page-turn-next' : 'page-turn-prev');
-                }
-
-                ui.chapter.title.textContent = chapter.title;
-                ui.chapter.content.innerHTML = formatContent(chapter.content);
-                ui.locationTitle.textContent = chapter.title;
-                
-                const next = findNextChapter(partIndex, chapterIndex);
-                const prev = findPrevChapter(partIndex, chapterIndex);
-                
-                ui.buttons.prev.disabled = prev === null;
-                ui.buttons.next.classList.toggle('hidden', next === null);
-                ui.buttons.finish.classList.toggle('hidden', next !== null);
-
                 saveProgress();
                 updateProgressUI();
-                if (isFirstLoad) transitionView('chapter');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            };
-            
-            const showCover = () => { currentProgress = { part: null, chapter: null }; ui.locationTitle.textContent = "Sumário"; updateProgressUI(); transitionView('cover'); };
-            const updateFullscreenIcon = () => { const isFs = !!document.fullscreenElement; ui.fullscreen.enterIcon.classList.toggle('hidden', isFs); ui.fullscreen.exitIcon.classList.toggle('hidden', !isFs); };
-            const toggleFullScreen = () => { if (!document.fullscreenElement) { ui.html.requestFullscreen(); } else { document.exitFullscreen(); } };
 
-            const loadBook = () => {
-                totalChapters = bookData.parts.reduce((acc, part) => acc + part.chapters.length, 0);
-                document.title = bookData.title;
-                ui.book.title.textContent = bookData.title;
-                ui.modal.title.textContent = bookData.title;
-                ui.book.author.textContent = bookData.author;
-                ui.book.year.textContent = bookData.year;
-                ui.book.cover.src = bookData.coverImage;
-                ui.book.cover.alt = `Capa de ${bookData.title}`;
-                ui.book.description.textContent = bookData.description;
-                ui.locationTitle.textContent = "Sumário";
+                ui.chapter.title.textContent = chapter.title;
+                ui.locationTitle.textContent = chapter.title;
 
-                const tocNav = document.createElement('div');
-                tocNav.className = 'flex justify-center border-b-2 ui-border mb-6';
-                const tocContent = document.createElement('div');
+                // Substitui quebras de linha duplas por parágrafos e adiciona separadores de cena
+                const paragraphs = chapter.content.split(/\n\s*\n/).map(p => {
+                    // Remove quebras de linha simples dentro de parágrafos
+                    const cleanedContent = p.replace(/\n/g, ' ');
+                    return `<p class="mb-6 indent-8 text-lg">${cleanedContent}</p>`;
+                }).join('<span class="chapter-separator">***</span>');
                 
-                bookData.parts.forEach((part, partIndex) => {
-                    const tabButton = document.createElement('button');
-                    tabButton.className = 'py-3 px-6 font-bold font-ui transition-colors duration-300 border-b-2';
-                    tabButton.textContent = part.partTitle;
-                    tabButton.dataset.part = partIndex;
-                    tabButton.onclick = () => {
-                        document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-                        document.querySelector(`.tab-content[data-part="${partIndex}"]`).classList.remove('hidden');
-                        document.querySelectorAll('.toc-tab').forEach(el => el.classList.remove('accent-bg'));
-                        tabButton.classList.add('accent-bg');
-                    };
-                    tabButton.classList.add('toc-tab');
-                    tocNav.appendChild(tabButton);
+                ui.chapter.content.innerHTML = paragraphs;
+                
+                updateNavigationButtons();
+                transitionView('chapter');
+            };
 
-                    const partContent = document.createElement('div');
-                    partContent.className = 'tab-content hidden';
-                    partContent.dataset.part = partIndex;
-                    
-                    if (part.chapters.length > 0) {
-                        const chaptersList = document.createElement('ul');
-                        chaptersList.className = 'space-y-4';
-                        part.chapters.forEach((chapter, chapterIndex) => {
-                            const listItem = document.createElement('li');
-                            const link = document.createElement('a');
-                            link.href = '#';
-                            link.className = 'block p-4 rounded-lg ui-hover transition-colors duration-200 transform hover:-translate-x-1 shadow-md';
-                            link.innerHTML = `<span class="font-ui text-xs opacity-70">Capítulo ${chapterIndex + 1}</span><br><span class="font-bold">${chapter.title}</span>`;
-                            link.onclick = (e) => { e.preventDefault(); showChapter(partIndex, chapterIndex); };
-                            listItem.appendChild(link);
-                            chaptersList.appendChild(listItem);
-                        });
-                        partContent.appendChild(chaptersList);
-                    } else {
-                        partContent.innerHTML = '<p class="text-center opacity-70 py-10">Esta parte ainda não contém capítulos.</p>';
+            const updateNavigationButtons = () => {
+                const isFirstChapter = currentProgress.part === 0 && currentProgress.chapter === 0;
+                const isLastChapter = currentProgress.part === bookData.parts.length - 1 && currentProgress.chapter === bookData.parts[currentProgress.part].chapters.length - 1;
+
+                ui.buttons.prev.disabled = isFirstChapter;
+                ui.buttons.next.disabled = isLastChapter;
+                ui.buttons.next.classList.toggle('hidden', isLastChapter);
+                ui.buttons.finish.classList.toggle('hidden', !isLastChapter);
+            };
+
+            const findNextChapter = () => {
+                const currentPart = bookData.parts[currentProgress.part];
+                if (currentProgress.chapter < currentPart.chapters.length - 1) {
+                    renderChapter(currentProgress.part, currentProgress.chapter + 1);
+                } else if (currentProgress.part < bookData.parts.length - 1) {
+                    const nextPart = bookData.parts[currentProgress.part + 1];
+                    if (nextPart.chapters.length > 0) {
+                        renderChapter(currentProgress.part + 1, 0);
                     }
-                    tocContent.appendChild(partContent);
-                });
+                }
+            };
 
-                ui.tocContainer.appendChild(tocNav);
-                ui.tocContainer.appendChild(tocContent);
-                document.querySelector('.tab-content').classList.remove('hidden');
-                document.querySelector('.toc-tab').classList.add('accent-bg');
-
-                loadProgress();
-                updateProgressUI();
+            const findPrevChapter = () => {
+                if (currentProgress.chapter > 0) {
+                    renderChapter(currentProgress.part, currentProgress.chapter - 1);
+                } else if (currentProgress.part > 0) {
+                    const prevPart = bookData.parts[currentProgress.part - 1];
+                    renderChapter(currentProgress.part - 1, prevPart.chapters.length - 1);
+                }
             };
 
             // Event Listeners
-            ui.buttons.continueReading.addEventListener('click', () => {
-                const { part, chapter } = ui.buttons.continueReading.dataset;
-                showChapter(parseInt(part), parseInt(chapter));
-            });
-            ui.buttons.back.addEventListener('click', showCover);
-            ui.buttons.prev.addEventListener('click', () => {
-                const prev = findPrevChapter(currentProgress.part, currentProgress.chapter);
-                if (prev) showChapter(prev.part, prev.chapter, 'prev');
-            });
-            ui.buttons.next.addEventListener('click', () => {
-                const next = findNextChapter(currentProgress.part, currentProgress.chapter);
-                if (next) showChapter(next.part, next.chapter, 'next');
-            });
+            ui.buttons.next.addEventListener('click', findNextChapter);
+            ui.buttons.prev.addEventListener('click', findPrevChapter);
             ui.buttons.finish.addEventListener('click', () => {
                 ui.modal.container.classList.remove('hidden');
-                setTimeout(() => {
-                    const modal = ui.modal.container.querySelector('div');
-                    modal.classList.remove('scale-95', 'opacity-0');
-                }, 10);
+                ui.modal.modalTitle.textContent = bookData.title;
             });
             ui.buttons.closeModal.addEventListener('click', () => {
-                const modal = ui.modal.container.querySelector('div');
-                modal.classList.add('scale-95', 'opacity-0');
-                setTimeout(() => {
-                    ui.modal.container.classList.add('hidden');
-                    showCover();
-                    clearProgress();
-                }, 300);
+                ui.modal.container.classList.add('hidden');
+                clearProgress();
+                renderBookInfo();
+                transitionView('cover');
+            });
+            ui.buttons.back.addEventListener('click', () => {
+                transitionView('cover');
+                ui.locationTitle.textContent = "";
+                ui.header.classList.remove('header-hidden');
+            });
+            ui.buttons.continueReading.addEventListener('click', (e) => {
+                const part = parseInt(e.currentTarget.dataset.part);
+                const chapter = parseInt(e.currentTarget.dataset.chapter);
+                renderChapter(part, chapter);
+            });
+            ui.fullscreen.toggle.addEventListener('click', () => {
+                if (document.fullscreenElement) {
+                    document.exitFullscreen();
+                } else {
+                    document.documentElement.requestFullscreen();
+                }
+            });
+            document.addEventListener('fullscreenchange', () => {
+                const isFullscreen = !!document.fullscreenElement;
+                ui.fullscreen.enterIcon.classList.toggle('hidden', isFullscreen);
+                ui.fullscreen.exitIcon.classList.toggle('hidden', !isFullscreen);
+            });
+            
+            ui.buttons.settings.addEventListener('click', () => {
+                ui.settings.panel.classList.remove('settings-hidden');
+                ui.settings.overlay.classList.remove('hidden');
+            });
+            ui.buttons.closeSettings.addEventListener('click', () => {
+                ui.settings.panel.classList.add('settings-hidden');
+                ui.settings.overlay.classList.add('hidden');
+            });
+            ui.settings.overlay.addEventListener('click', () => {
+                ui.settings.panel.classList.add('settings-hidden');
+                ui.settings.overlay.classList.add('hidden');
+            });
+
+            // Back to top button logic
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    ui.buttons.backToTop.classList.remove('hidden');
+                } else {
+                    ui.buttons.backToTop.classList.add('hidden');
+                }
+                // Hide header on scroll down
+                if (ui.chapterView.classList.contains('view-visible')) {
+                    if (window.scrollY > lastScrollY && window.scrollY > 100) {
+                        ui.header.classList.add('header-hidden');
+                    } else {
+                        ui.header.classList.remove('header-hidden');
+                    }
+                }
+                lastScrollY = window.scrollY;
             });
             ui.buttons.backToTop.addEventListener('click', () => {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             });
-            ui.buttons.settings.addEventListener('click', () => toggleSettingsPanel(true));
-            ui.buttons.closeSettings.addEventListener('click', () => toggleSettingsPanel(false));
-            ui.settings.overlay.addEventListener('click', () => toggleSettingsPanel(false));
-            
-            // Gerar botões de configurações
-            settingsConfig.themes.forEach(theme => {
-                const button = document.createElement('button');
-                button.className = `w-12 h-12 rounded-full border-2 border-transparent ui-hover transition-all duration-300 ring-offset-2 ring-offset-[var(--theme-bg)]`;
-                button.style.backgroundColor = theme.color;
-                button.dataset.setting = 'theme';
-                button.dataset.value = theme.id;
-                button.onclick = () => { appSettings.theme = theme.id; applySettings(); saveSettings(); };
-                ui.settings.themeOptions.appendChild(button);
-            });
-            settingsConfig.fontSizes.forEach(size => {
-                const button = document.createElement('button');
-                button.className = `w-12 h-12 rounded-full border-2 ui-border ui-hover font-ui font-bold flex items-center justify-center transition-all duration-300`;
-                button.textContent = size.name;
-                button.dataset.setting = 'fontSize';
-                button.dataset.value = size.id;
-                button.onclick = () => { appSettings.fontSize = size.id; applySettings(); saveSettings(); };
-                ui.settings.fontSizeOptions.appendChild(button);
-            });
-            settingsConfig.lineHeights.forEach(height => {
-                const button = document.createElement('button');
-                button.className = `w-12 h-12 rounded-full border-2 ui-border ui-hover font-ui font-bold flex items-center justify-center transition-all duration-300`;
-                button.textContent = height.name;
-                button.dataset.setting = 'lineHeight';
-                button.dataset.value = height.id;
-                button.onclick = () => { appSettings.lineHeight = height.id; applySettings(); saveSettings(); };
-                ui.settings.lineHeightOptions.appendChild(button);
-            });
 
-            // Lidar com o botão de tela cheia
-            ui.fullscreen.toggle.addEventListener('click', toggleFullScreen);
-            document.addEventListener('fullscreenchange', updateFullscreenIcon);
+            const renderBookInfo = () => {
+                ui.book.title.textContent = bookData.title;
+                ui.book.author.textContent = bookData.author;
+                ui.book.year.textContent = bookData.year;
+                ui.book.cover.src = bookData.coverImage;
+                ui.book.description.textContent = bookData.description;
 
-            // Esconder cabeçalho ao rolar para baixo, mostrar ao rolar para cima
-            window.addEventListener('scroll', () => {
-                const chapterViewIsVisible = !ui.chapterView.classList.contains('view-hidden');
-                if (!chapterViewIsVisible) {
-                    ui.header.classList.remove('header-hidden');
-                    return;
+                ui.book.genres.innerHTML = bookData.genres.map(genre => `<span class="px-3 py-1 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full text-xs font-ui font-bold">${genre}</span>`).join('');
+
+                renderTOC();
+            };
+
+            const renderTOC = () => {
+                ui.tocContainer.innerHTML = `
+                    <h2 class="text-2xl font-bold border-b-2 ui-border pb-2 mb-4 font-ui">Sumário</h2>
+                    <div id="part-tabs" class="flex gap-2 mb-6 font-ui overflow-x-auto pb-2"></div>
+                    <div id="chapters-list-container"></div>
+                `;
+                const partTabs = document.getElementById('part-tabs');
+                const chaptersListContainer = document.getElementById('chapters-list-container');
+
+                bookData.parts.forEach((part, partIndex) => {
+                    const button = document.createElement('button');
+                    button.textContent = part.partTitle;
+                    button.className = `part-tab px-4 py-2 rounded-full font-bold ui-hover transition-colors whitespace-nowrap`;
+                    button.dataset.partIndex = partIndex;
+                    partTabs.appendChild(button);
+                    button.addEventListener('click', () => {
+                        document.querySelectorAll('.part-tab').forEach(btn => btn.classList.remove('accent-bg', 'text-white'));
+                        button.classList.add('accent-bg', 'text-white');
+                        renderChaptersForPart(partIndex);
+                    });
+                });
+
+                const renderChaptersForPart = (partIndex) => {
+                    chaptersListContainer.innerHTML = '';
+                    const part = bookData.parts[partIndex];
+                    if (part.isComingSoon) {
+                        chaptersListContainer.innerHTML = `
+                            <div class="p-8 text-center opacity-80">
+                                <p class="text-lg">Esta parte ainda está sendo escrita. Volte em breve!</p>
+                            </div>
+                        `;
+                    } else {
+                        const chaptersList = document.createElement('ul');
+                        chaptersList.className = 'flex flex-col gap-4';
+                        chaptersListContainer.appendChild(chaptersList);
+                        part.chapters.forEach((chapter, chapterIndex) => {
+                            const li = document.createElement('li');
+                            li.innerHTML = `
+                                <button class="w-full text-left p-4 rounded-lg ui-hover transition-colors shadow-md transform hover:scale-[1.01] duration-300">
+                                    <span class="font-ui text-xs opacity-70">Capítulo ${chapterIndex + 1}</span>
+                                    <p class="font-bold text-lg">${chapter.title}</p>
+                                </button>
+                            `;
+                            li.querySelector('button').addEventListener('click', () => renderChapter(partIndex, chapterIndex));
+                            chaptersList.appendChild(li);
+                        });
+                    }
+                };
+
+                // Render first part by default
+                if (bookData.parts.length > 0) {
+                    document.querySelector('.part-tab').click();
                 }
-                if (window.scrollY > 200 && window.scrollY > lastScrollY) {
-                    ui.header.classList.add('header-hidden');
-                } else {
-                    ui.header.classList.remove('header-hidden');
-                }
-                lastScrollY = window.scrollY;
+            };
 
-                ui.buttons.backToTop.classList.toggle('hidden', window.scrollY < window.innerHeight / 2);
-            });
-            
-            loadBook();
+            const renderSettingsUI = () => {
+                settingsConfig.themes.forEach(theme => {
+                    const button = document.createElement('button');
+                    button.dataset.setting = 'theme';
+                    button.dataset.value = theme.id;
+                    button.className = `w-8 h-8 rounded-full border-2 ring-purple-500 ring-offset-2 dark:ring-offset-gray-900 focus:outline-none transition-all`;
+                    button.style.backgroundColor = theme.color;
+                    button.addEventListener('click', () => {
+                        appSettings.theme = theme.id;
+                        applySettings();
+                        saveSettings();
+                    });
+                    ui.settings.themeOptions.appendChild(button);
+                });
+
+                settingsConfig.fontSizes.forEach(size => {
+                    const button = document.createElement('button');
+                    button.dataset.setting = 'fontSize';
+                    button.dataset.value = size.id;
+                    button.textContent = size.name;
+                    button.className = `p-2 px-3 rounded-full font-ui ui-hover transition-colors font-bold`;
+                    button.addEventListener('click', () => {
+                        appSettings.fontSize = size.id;
+                        applySettings();
+                        saveSettings();
+                    });
+                    ui.settings.fontSizeOptions.appendChild(button);
+                });
+
+                settingsConfig.lineHeights.forEach(height => {
+                    const button = document.createElement('button');
+                    button.dataset.setting = 'lineHeight';
+                    button.dataset.value = height.id;
+                    button.textContent = height.name;
+                    button.className = `p-2 px-3 rounded-full font-ui ui-hover transition-colors font-bold`;
+                    button.addEventListener('click', () => {
+                        appSettings.lineHeight = height.id;
+                        applySettings();
+                        saveSettings();
+                    });
+                    ui.settings.lineHeightOptions.appendChild(button);
+                });
+            };
+
+            const init = () => {
+                totalChapters = bookData.parts.reduce((sum, part) => sum + part.chapters.length, 0);
+                loadSettings();
+                renderSettingsUI();
+                loadProgress();
+                renderBookInfo();
+                updateProgressUI();
+            };
+
+            init();
         });
     </script>
 </body>
