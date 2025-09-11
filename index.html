@@ -179,8 +179,44 @@
     </div>
 
 <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const bookData = {
+/**
+ * @file Script completo para uma aplicação de e-book interativa.
+ * @author Gustavo F. P. & Gemini
+ * @version 2.0.0
+ * @description Esta versão inclui salvamento de posição de scroll, navegação por gestos (swipe) e teclado,
+ * barra de progresso por capítulo, modo imersivo e várias melhorias de robustez e performance.
+ */
+document.addEventListener('DOMContentLoaded', () => {
+
+    //================================================================================
+    // CONFIGURAÇÃO INICIAL E DADOS
+    //================================================================================
+
+    /**
+     * Adiciona as fontes do Google (Inter e Lora) dinamicamente ao <head> do documento.
+     */
+    const loadGoogleFonts = () => {
+        const preconnect1 = document.createElement('link');
+        preconnect1.rel = 'preconnect';
+        preconnect1.href = 'https://fonts.googleapis.com';
+
+        const preconnect2 = document.createElement('link');
+        preconnect2.rel = 'preconnect';
+        preconnect2.href = 'https://fonts.gstatic.com';
+        preconnect2.crossOrigin = "anonymous";
+
+        const stylesheet = document.createElement('link');
+        stylesheet.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lora:wght@400;700&display=swap';
+        stylesheet.rel = 'stylesheet';
+
+        document.head.append(preconnect1, preconnect2, stylesheet);
+    };
+
+    /**
+     * Objeto central contendo todos os dados do livro.
+     * O conteúdo dos capítulos usa template literals para facilitar a escrita de textos com múltiplas linhas.
+     */
+const bookData = {
                 title: "As Veias de Greystone",
                 author: "Gustavo F. P.",
                 year: 2025,
@@ -192,71 +228,71 @@
                         chapters: [
                             { 
                                 title: "Capítulo 1: Quando a Noite Respira", 
-                                content: `<p>Greystone era uma cidade estranha.
-<br>
+                                content: `Greystone era uma cidade estranha.
+\n\n
 De dia, parecia normal — prédios baixos, ruas apertadas, gente correndo pra trabalhar ou voltando cansada demais pra reparar em quem passava. Mas à noite, a cidade mudava. Os becos ganhavam uma vida própria, o vento arrastava lixo pelas calçadas, e cada esquina parecia esconder alguém observando. Não era medo aberto, era um medo silencioso, pesado, que todo mundo fingia não sentir.
-<br>
+\n\n
 Willow conhecia esse olhar das pessoas.
 Não precisavam dizer nada. Bastava desviar o rosto, atravessar a rua quando ele vinha, ou segurar o filho pela mão como se ele fosse morder. Meio humano, meio demônio… era isso que ele era. E todo mundo lembrava disso cada vez que seus olhos brilhavam em vermelho, mesmo sem querer.
-<br>
+\n\n
 O povo dele vivia assim: nem escondido, nem livre. Tolerados porque a energia ancestral que carregavam mantinha Greystone de pé, como se fosse a cola que não deixava tudo desmoronar. Mas tolerância não era aceitação. E Willow sentia isso todos os dias.
-<br>
+\n\n
 Ultimamente, estava pior. A energia ancestral estava acabando.
 E isso deixava todo mundo nervoso.
-<br>
+\n\n
 Willow também estava mudando. Às vezes, sem aviso, o sangue esquentava, as mãos viravam garras, e ele perdia o controle por segundos que pareciam eternos. Nessas horas, ele morria de medo de ferir alguém. Ou pior: ferir Jack.
-<br>
+\n\n
 Jack era seu melhor amigo.
 Um humano idiota, teimoso, mas o único que não virava a cara pra ele. A família de Jack também nunca ligou — a mãe sempre deixava Willow ficar pra jantar, o pai fingia não notar os olhos vermelhos e até brincava com ele de vez em quando. Willow sabia que tinha sorte de ter aquilo. Mas sorte também podia ser uma maldição, porque escondia um segredo que o sufocava: talvez fosse justamente Jack quem teria que morrer, se o ritual se tornasse inevitável.
-<br>
+\n\n
 Naquela semana, as coisas estavam diferentes.
 Jack notava.
-<br>
+\n\n
 — Você anda estranho pra caralho, Willow. — disse um dia, chutando uma pedra na rua, enquanto voltavam da escola. — Parece que tá sempre com a cabeça em outro lugar.
-<br>
+\n\n
 Willow encolheu os ombros.
 — Só tô cansado.
-<br>
+\n\n
 — Mentira. — Jack encarou ele de lado. — Eu te conheço. Quando você começa a se fechar assim, é porque tá escondendo alguma coisa.
-<br>
+\n\n
 Willow não respondeu. O silêncio falava por ele.
-<br>
+\n\n
 Naquela mesma noite, Jack o encontrou de novo no beco atrás de casa. Willow estava ofegante, encostado na parede, com a mão sangrando onde as garras tinham saído sem aviso.
-<br>
+\n\n
 — Puta que pariu, Willow! — Jack correu até ele, rasgando a barra da própria camisa pra estancar o corte. — Você tá se machucando sozinho agora?
-<br>
+\n\n
 — Sai… — Willow empurrou a mão dele, os olhos quase vermelhos. — Antes que eu acabe fazendo alguma merda.
-<br>
+\n\n
 Jack não se mexeu.
 — Para de ser idiota. Eu não vou te deixar sozinho nessa porra. Olha pra mim, respira.
-<br>
+\n\n
 A voz dele era firme, quase mandona. Willow odiava isso, mas também era o que sempre funcionava. O calor no corpo dele foi baixando devagar, e as garras sumiram. Ele se deixou cair sentado no chão, exausto.
-<br>
+\n\n
 — Eu tô fodido, Jack… — murmurou, encarando o chão.
-<br>
+\n\n
 Jack ficou ao lado dele, sem falar nada por alguns segundos. Depois, soltou um suspiro.
 — Eu sei. Eu vejo. Mas você não precisa enfrentar isso sozinho.
-<br>
+\n\n
 Willow fechou os olhos. Como explicar que, no fim, talvez fosse justamente Jack quem ele teria que sacrificar?
-<br>
+\n\n
 — Você não entende… — disse baixo. — Uma hora, eu vou perder o controle de vez.
-<br>
+\n\n
 Jack deu uma risada nervosa.
 — Então eu seguro você até passar. Não é a primeira vez.
-<br>
+\n\n
 Willow balançou a cabeça.
 — Você é um idiota.
-<br>
+\n\n
 Jack sorriu.
 — E você é meu melhor amigo. Então foda-se.
-<br>
+\n\n
 Willow riu fraco, cansado. Era por isso que doía tanto.
-<br>
+\n\n
 O que nenhum dos dois percebeu foi a sombra parada na janela do quarto de Jack, observando a cena lá fora. Alguém estava lá desde o começo, imóvel, como se fosse parte da escuridão. Os olhos brilhavam em vermelho puro, e um sorriso fino se abriu no rosto oculto.
-<br>
+\n\n
 O vento soprou forte entre os becos, e por um instante parecia que a cidade inteira prendeu a respiração.
-<br>
-— Eles não fazem ideia do que está vindo… — murmurou a voz arrastada, que só o silêncio ouviu.</p>` 
+\n\n
+— Eles não fazem ideia do que está vindo… — murmurou a voz arrastada, que só o silêncio ouviu.` 
                             },
                             { 
                                 title: "Capítulo 2: A Herança e o Sangue", 
@@ -619,19 +655,19 @@ A história não terminou ali. Só ganhou outro passo — mais incerto, mais hum
                 ]
             };
 
-    // Chaves para salvar dados no localStorage, garantindo que são únicas para cada livro
     const STORAGE_KEY_PROGRESS = `ebook_progress_${bookData.title.replace(/\s/g, '_')}`;
     const STORAGE_KEY_SETTINGS = 'ebook_settings';
 
-    // Estado da aplicação
-    let currentProgress = { part: null, chapter: null };
-    let totalChapters = 0;
-    let lastScrollY = window.scrollY;
-    let appSettings = {};
+    //================================================================================
+    // MAPEAMENTO DA UI E ESTADO DA APLICAÇÃO
+    //================================================================================
 
-    // Mapeamento centralizado dos elementos da UI para fácil acesso
+    /**
+     * Mapeamento centralizado de todos os elementos da UI para fácil acesso e manutenção.
+     */
     const ui = {
         html: document.documentElement,
+        body: document.body,
         header: document.getElementById('main-header'),
         appContainer: document.getElementById('app-container'),
         fullscreen: { toggle: document.getElementById('fullscreen-toggle'), enterIcon: document.getElementById('fullscreen-enter-icon'), exitIcon: document.getElementById('fullscreen-exit-icon') },
@@ -641,7 +677,7 @@ A história não terminou ali. Só ganhou outro passo — mais incerto, mais hum
         chapterView: document.getElementById('chapter-view'),
         book: { title: document.getElementById('book-title'), author: document.getElementById('book-author'), year: document.getElementById('book-year'), cover: document.getElementById('book-cover'), description: document.getElementById('book-description') },
         tocContainer: document.getElementById('toc-container'),
-        chapter: { title: document.getElementById('chapter-title'), content: document.getElementById('chapter-content'), navFooter: document.getElementById('chapter-nav-footer') },
+        chapter: { title: document.getElementById('chapter-title'), content: document.getElementById('chapter-content'), navFooter: document.getElementById('chapter-nav-footer'), progress: document.getElementById('chapter-progress-bar') },
         buttons: {
             back: document.getElementById('back-button'), continueReading: document.getElementById('continue-reading-btn'),
             prev: document.getElementById('prev-chapter-btn'), next: document.getElementById('next-chapter-btn'),
@@ -654,370 +690,393 @@ A história não terminou ali. Só ganhou outro passo — mais incerto, mais hum
             panel: document.getElementById('settings-panel'), overlay: document.getElementById('settings-panel-overlay'),
             themeOptions: document.getElementById('theme-options'), fontSizeOptions: document.getElementById('font-size-options'),
             lineHeightOptions: document.getElementById('line-height-options'),
+            fontFamilyOptions: document.getElementById('font-family-options'),
         }
     };
-    
-    // Configurações de personalização disponíveis
+
+    /**
+     * Objeto de estado centralizado para gerenciar o estado da aplicação.
+     */
+    const appState = {
+        currentProgress: { part: null, chapter: null, scrollPercent: 0 },
+        totalChapters: 0,
+        lastScrollY: window.scrollY,
+        isSettingsOpen: false,
+        touchStartX: 0,
+        touchEndX: 0,
+        appSettings: {},
+    };
+
+    /**
+     * Configurações de personalização disponíveis na UI.
+     */
     const settingsConfig = {
         themes: [{ id: 'light', name: 'Claro', color: '#f8fafc' }, { id: 'dark', name: 'Escuro', color: '#0f172a' }, { id: 'sepia', name: 'Sépia', color: '#fbf0d9' }],
         fontSizes: [{ id: 'prose-sm', name: 'P' }, { id: 'prose-base', name: 'M' }, { id: 'prose-lg', name: 'G' }, { id: 'prose-xl', name: 'XG' }],
-        lineHeights: [{ id: 'leading-normal', name: '1' }, { id: 'leading-relaxed', name: '2' }, { id: 'leading-loose', name: '3' }]
+        lineHeights: [{ id: 'leading-normal', name: '1' }, { id: 'leading-relaxed', name: '2' }, { id: 'leading-loose', name: '3' }],
+        fontFamilies: [{ id: 'font-sans', name: 'Sans' }, { id: 'font-serif', name: 'Serif' }]
     };
-    
-    /**
-     * Salva as configurações atuais do usuário no localStorage.
-     */
-    const saveSettings = () => localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(appSettings));
 
-    /**
-     * Aplica as configurações salvas aos elementos da página.
-     */
+    //================================================================================
+    // GERENCIAMENTO DE CONFIGURAÇÕES (THEME, FONT, ETC.)
+    //================================================================================
+
+    /** Salva as configurações do usuário no localStorage. */
+    const saveSettings = () => localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(appState.appSettings));
+
+    /** Aplica as configurações salvas aos elementos da página. */
     const applySettings = () => {
-        ui.html.className = appSettings.theme;
-        const classLists = [ui.chapter.content.classList];
-        const prefixes = ['prose-', 'leading-'];
-        const newClasses = [appSettings.fontSize, appSettings.lineHeight];
+        ui.html.className = appState.appSettings.theme;
+        const { contentClasses } = { contentClasses: ui.chapter.content.classList };
         
-        classLists.forEach(list => {
-            prefixes.forEach((prefix, i) => {
-                // Remove classes antigas com o mesmo prefixo antes de adicionar a nova
-                list.forEach(c => { if (c.startsWith(prefix)) list.remove(c); });
-                list.add(newClasses[i]);
-            });
-        });
+        Object.values(settingsConfig).flat().forEach(setting => contentClasses.remove(setting.id));
+        
+        contentClasses.add(appState.appSettings.fontSize, appState.appSettings.lineHeight, appState.appSettings.fontFamily);
         updateSettingsUI();
     };
-    
-    /**
-     * Carrega as configurações do localStorage ou define padrões.
-     */
+
+    /** Carrega as configurações do localStorage ou define padrões. */
     const loadSettings = () => {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS)) || {};
-        appSettings = {
+        appState.appSettings = {
             theme: saved.theme || 'light',
             fontSize: saved.fontSize || 'prose-base',
-            lineHeight: saved.lineHeight || 'leading-relaxed'
+            lineHeight: saved.lineHeight || 'leading-relaxed',
+            fontFamily: saved.fontFamily || 'font-serif'
         };
         applySettings();
     };
-    
-    /**
-     * Atualiza a interface do painel de configurações para refletir o estado atual.
-     */
+
+    /** Atualiza a UI do painel de configurações para refletir o estado atual. */
     const updateSettingsUI = () => {
-        document.querySelectorAll('[data-setting="theme"]').forEach(el => el.classList.toggle('ring-2', el.dataset.value === appSettings.theme));
-        document.querySelectorAll('[data-setting="fontSize"]').forEach(el => el.classList.toggle('accent-bg', el.dataset.value === appSettings.fontSize));
-        document.querySelectorAll('[data-setting="lineHeight"]').forEach(el => el.classList.toggle('accent-bg', el.dataset.value === appSettings.lineHeight));
-    };
-    
-    /**
-     * Mostra ou esconde o painel de configurações.
-     * @param {boolean} show - True para mostrar, false para esconder.
-     */
-    const toggleSettingsPanel = (show) => {
-        if (show) {
-            ui.settings.overlay.classList.remove('hidden');
-            ui.settings.panel.classList.remove('settings-hidden');
-        } else {
-            ui.settings.overlay.classList.add('hidden');
-            ui.settings.panel.classList.add('settings-hidden');
-        }
+        document.querySelectorAll('[data-setting]').forEach(el => {
+            const { setting, value } = el.dataset;
+            const isActive = appState.appSettings[setting] === value;
+            el.classList.toggle(setting === 'theme' ? 'ring-2' : 'accent-bg', isActive);
+        });
     };
 
-    /**
-     * Salva o progresso de leitura (parte e capítulo) no localStorage.
-     */
-    const saveProgress = () => localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(currentProgress));
+    /** Mostra ou esconde o painel de configurações. */
+    const toggleSettingsPanel = (show) => {
+        appState.isSettingsOpen = show;
+        ui.settings.overlay.classList.toggle('hidden', !show);
+        ui.settings.panel.classList.toggle('settings-hidden', !show);
+    };
+
+    //================================================================================
+    // GERENCIAMENTO DE PROGRESSO DE LEITURA
+    //================================================================================
+
+    /** Salva o progresso de leitura (parte, capítulo e scroll) no localStorage. */
+    const saveProgress = () => {
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        appState.currentProgress.scrollPercent = scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0;
+        localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(appState.currentProgress));
+    };
     
-    /**
-     * Limpa o progresso de leitura do localStorage.
-     */
+    /** Limpa o progresso de leitura do localStorage. */
     const clearProgress = () => {
         localStorage.removeItem(STORAGE_KEY_PROGRESS);
         ui.buttons.continueReading.classList.add('hidden');
     };
 
-    /**
-     * Carrega o progresso salvo e exibe o botão "Continuar Leitura" se houver progresso válido.
-     */
+    /** Carrega o progresso salvo. */
     const loadProgress = () => {
-        // CORREÇÃO: Utiliza JSON.parse para decodificar a string do localStorage.
         const saved = localStorage.getItem(STORAGE_KEY_PROGRESS);
         if (saved) {
             const progress = JSON.parse(saved);
-            // Valida se os dados de progresso ainda correspondem à estrutura do livro
-            if (progress.part !== null && progress.chapter !== null && bookData.parts[progress.part]?.chapters[progress.chapter]) {
+            if (progress.part !== null && bookData.parts[progress.part]?.chapters[progress.chapter]) {
+                appState.currentProgress = progress;
                 ui.buttons.continueReading.classList.remove('hidden');
                 ui.buttons.continueReading.dataset.part = progress.part;
                 ui.buttons.continueReading.dataset.chapter = progress.chapter;
             } else {
-                clearProgress(); // Limpa progresso inválido
+                clearProgress();
             }
-        } else {
-            ui.buttons.continueReading.classList.add('hidden');
         }
     };
-
-    /**
-     * Atualiza a barra de progresso e o texto com base no capítulo atual.
-     */
-    const updateProgressUI = () => {
-        if (currentProgress.part === null) {
+    
+    /** Atualiza a barra de progresso geral do livro. */
+    const updateGlobalProgressUI = () => {
+        if (appState.currentProgress.part === null) {
             ui.progress.bar.style.width = '0%';
-            ui.progress.text.textContent = `${totalChapters} capítulos`;
+            ui.progress.text.textContent = `${appState.totalChapters} capítulos`;
             return;
         }
-        let chaptersRead = bookData.parts.slice(0, currentProgress.part).reduce((acc, p) => acc + p.chapters.length, 0);
-        chaptersRead += currentProgress.chapter + 1;
-        const percentage = totalChapters > 0 ? (chaptersRead / totalChapters) * 100 : 0;
-        
+        let chaptersRead = bookData.parts.slice(0, appState.currentProgress.part).reduce((acc, p) => acc + p.chapters.length, 0) + (appState.currentProgress.chapter + 1);
+        const percentage = appState.totalChapters > 0 ? (chaptersRead / appState.totalChapters) * 100 : 0;
         ui.progress.bar.style.width = `${percentage}%`;
-        ui.progress.text.textContent = `Lido ${chaptersRead} de ${totalChapters} (${Math.round(percentage)}%)`;
+        ui.progress.text.textContent = `Lido ${chaptersRead} de ${appState.totalChapters} (${Math.round(percentage)}%)`;
     };
 
-    /**
-     * Realiza a transição animada entre a capa e a visão de capítulo.
-     * @param {'cover' | 'chapter'} show - A visão a ser exibida.
-     */
+    //================================================================================
+    // LÓGICA DE NAVEGAÇÃO E EXIBIÇÃO
+    //================================================================================
+
+    /** Transiciona de forma animada entre a capa e a visão de capítulo. */
     const transitionView = (show) => {
         const toShow = show === 'chapter' ? ui.chapterView : ui.coverView;
         const toHide = show === 'chapter' ? ui.coverView : ui.chapterView;
-
-        ui.appContainer.style.height = `${toHide.offsetHeight}px`; // Evita que a página "salte"
-        
+        ui.appContainer.style.height = `${toHide.offsetHeight}px`;
         toHide.classList.add('view-hidden');
-        toHide.classList.remove('view-visible');
-        
         toShow.classList.remove('view-hidden');
-        toShow.classList.add('view-visible');
-        
         ui.chapter.navFooter.classList.toggle('hidden', show !== 'chapter');
-        
-        // Anima a altura do contêiner para a altura do novo conteúdo
         setTimeout(() => {
             ui.appContainer.style.height = `${toShow.offsetHeight}px`;
-            setTimeout(() => ui.appContainer.style.height = '', 400); // Libera a altura após a animação
+            setTimeout(() => ui.appContainer.style.height = '', 400);
         }, 10);
     };
-    
-    /**
-     * Encontra o próximo capítulo no livro.
-     * @param {number} partIdx - Índice da parte atual.
-     * @param {number} chapterIdx - Índice do capítulo atual.
-     * @returns {{part: number, chapter: number} | null} O próximo capítulo ou null se for o último.
-     */
-    const findNextChapter = (partIdx, chapterIdx) => {
-        if (chapterIdx < bookData.parts[partIdx].chapters.length - 1) {
-            return { part: partIdx, chapter: chapterIdx + 1 };
-        }
-        for (let i = partIdx + 1; i < bookData.parts.length; i++) {
+
+    /** @returns O próximo capítulo ou null. */
+    const findNextChapter = (part, chapter) => {
+        if (chapter < bookData.parts[part].chapters.length - 1) return { part, chapter: chapter + 1 };
+        for (let i = part + 1; i < bookData.parts.length; i++) {
             if (bookData.parts[i].chapters.length > 0) return { part: i, chapter: 0 };
         }
-        return null; // Não há próximo capítulo
-    };
-
-    /**
-     * Encontra o capítulo anterior no livro.
-     * @param {number} partIdx - Índice da parte atual.
-     * @param {number} chapterIdx - Índice do capítulo atual.
-     * @returns {{part: number, chapter: number} | null} O capítulo anterior ou null se for o primeiro.
-     */
-    const findPrevChapter = (partIdx, chapterIdx) => {
-        if (chapterIdx > 0) {
-            return { part: partIdx, chapter: chapterIdx - 1 };
-        }
-        for (let i = partIdx - 1; i >= 0; i--) {
-            if (bookData.parts[i].chapters.length > 0) return { part: i, chapter: bookData.parts[i].chapters.length - 1 };
-        }
-        return null; // Não há capítulo anterior
-    };
-
-    /**
-     * Formata o texto do capítulo para HTML, preservando parágrafos e quebras de linha.
-     * @param {string} content - O texto puro do capítulo.
-     * @returns {string} O conteúdo formatado em HTML.
-     */
-    const formatContent = (content) => {
-        if (!content || typeof content !== 'string') return '';
-        
-        // Escapa caracteres HTML para segurança
-        let formatted = content.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        
-        // 1. Substitui duas ou mais quebras de linha por um fechamento e abertura de parágrafo.
-        // Isso cria os parágrafos separados por linhas vazias.
-        formatted = formatted.replace(/\n\s*\n/g, '</p><p>');
-        
-        // 2. Substitui quebras de linha únicas por <br>.
-        // Isso preserva quebras de linha dentro de um mesmo parágrafo (ex: diálogos).
-        formatted = formatted.replace(/\n/g, '<br>');
-        
-        // 3. Envolve todo o conteúdo em tags de parágrafo.
-        return `<p>${formatted}</p>`;
+        return null;
     };
     
-    /**
-     * Exibe um capítulo específico na tela.
-     * @param {number} partIndex - Índice da parte.
-     * @param {number} chapterIndex - Índice do capítulo.
-     * @param {'next' | 'prev'} [direction='next'] - Direção da animação de transição.
-     */
-    const showChapter = (partIndex, chapterIndex, direction = 'next') => {
+    /** @returns O capítulo anterior ou null. */
+    const findPrevChapter = (part, chapter) => {
+        if (chapter > 0) return { part, chapter: chapter - 1 };
+        for (let i = part - 1; i >= 0; i--) {
+            if (bookData.parts[i].chapters.length > 0) return { part: i, chapter: bookData.parts[i].chapters.length - 1 };
+        }
+        return null;
+    };
+    
+    /** Formata o texto para HTML, tratando parágrafos e quebras de linha. */
+    const formatContent = (content) => {
+        if (!content?.trim()) return '<p class="opacity-50 italic">Este capítulo ainda não possui conteúdo.</p>';
+        return content.trim().split(/\n\s*\n/).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+    };
+    
+    /** Calcula a contagem de palavras e o tempo de leitura. */
+    const calculateReadingInfo = (text) => {
+        if (!text) return { words: 0, minutes: 0 };
+        const words = text.trim().split(/\s+/).length;
+        const minutes = Math.ceil(words / 225);
+        return { words, minutes: minutes > 0 ? minutes : 1 };
+    };
+
+    /** Exibe um capítulo específico na tela. */
+    const showChapter = (partIndex, chapterIndex, { direction = 'next', restoreScroll = false } = {}) => {
         const chapter = bookData.parts?.[partIndex]?.chapters?.[chapterIndex];
-        if (!chapter) return; // Capítulo não encontrado
+        if (!chapter) return;
 
         const isFirstLoad = ui.chapterView.classList.contains('view-hidden');
-        currentProgress = { part: partIndex, chapter: chapterIndex };
-        
-        // Aplica animação de virada de página, se não for a primeira vez
+        appState.currentProgress = { part: partIndex, chapter: chapterIndex, scrollPercent: 0 };
+
         if (!isFirstLoad) {
             ui.chapter.content.classList.remove('page-turn-next', 'page-turn-prev');
-            void ui.chapter.content.offsetWidth; // Força o reflow para reiniciar a animação
-            ui.chapter.content.classList.add(direction === 'next' ? 'page-turn-next' : 'page-turn-prev');
+            void ui.chapter.content.offsetWidth;
+            ui.chapter.content.classList.add(`page-turn-${direction}`);
         }
+
+        const chapterInfo = calculateReadingInfo(chapter.content);
+        document.getElementById('chapter-meta-info')?.remove();
+        const metaInfo = document.createElement('div');
+        metaInfo.id = 'chapter-meta-info';
+        metaInfo.className = 'text-sm opacity-60 mt-2 pb-4 border-b ui-border mb-6';
+        metaInfo.textContent = `${chapterInfo.words} palavras · ${chapterInfo.minutes} min de leitura`;
+        ui.chapter.title.insertAdjacentElement('afterend', metaInfo);
 
         ui.chapter.title.textContent = chapter.title;
         ui.chapter.content.innerHTML = formatContent(chapter.content);
         ui.locationTitle.textContent = chapter.title;
-        
-        // Atualiza estado dos botões de navegação
+
         const next = findNextChapter(partIndex, chapterIndex);
         const prev = findPrevChapter(partIndex, chapterIndex);
-        
-        ui.buttons.prev.disabled = prev === null;
-        ui.buttons.next.classList.toggle('hidden', next === null);
-        ui.buttons.finish.classList.toggle('hidden', next !== null);
+        ui.buttons.prev.disabled = !prev;
+        ui.buttons.next.classList.toggle('hidden', !next);
+        ui.buttons.finish.classList.toggle('hidden', next);
 
-        saveProgress();
-        updateProgressUI();
+        updateGlobalProgressUI();
         if (isFirstLoad) transitionView('chapter');
-        
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Restaura a posição de scroll após o conteúdo ser renderizado
+        setTimeout(() => {
+            if (restoreScroll && appState.currentProgress.scrollPercent > 0) {
+                const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+                window.scrollTo({ top: (appState.currentProgress.scrollPercent / 100) * scrollableHeight, behavior: 'auto' });
+            } else {
+                 window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }, 100);
     };
-    
-    /**
-     * Retorna à visão da capa/sumário.
-     */
+
+    /** Retorna à visão da capa/sumário. */
     const showCover = () => {
-        currentProgress = { part: null, chapter: null };
+        appState.currentProgress = { part: null, chapter: null, scrollPercent: 0 };
         ui.locationTitle.textContent = "Sumário";
-        updateProgressUI();
+        updateGlobalProgressUI();
         transitionView('cover');
     };
-
-    const updateFullscreenIcon = () => {
-        const isFs = !!document.fullscreenElement;
-        ui.fullscreen.enterIcon.classList.toggle('hidden', isFs);
-        ui.fullscreen.exitIcon.classList.toggle('hidden', !isFs);
-    };
-
-    const toggleFullScreen = () => {
-        if (!document.fullscreenElement) {
-            ui.html.requestFullscreen().catch(err => console.error(err));
-        } else {
-            document.exitFullscreen();
-        }
-    };
     
-    /**
-     * Inicializa o livro: carrega dados, constrói o sumário e define os listeners de eventos.
-     */
-    const initializeBook = () => {
-        // Carrega os metadados do livro
-        totalChapters = bookData.parts.reduce((acc, part) => acc + part.chapters.length, 0);
-        document.title = bookData.title;
-        ui.book.title.textContent = bookData.title;
-        ui.modal.title.textContent = bookData.title;
-        ui.book.author.textContent = bookData.author;
-        ui.book.year.textContent = bookData.year;
-        ui.book.cover.src = bookData.coverImage;
-        ui.book.cover.alt = `Capa de ${bookData.title}`;
-        ui.book.description.textContent = bookData.description;
-        ui.locationTitle.textContent = "Sumário";
+    //================================================================================
+    // INICIALIZAÇÃO DA APLICAÇÃO
+    //================================================================================
 
-        // Constrói o sumário dinamicamente
-        const tocNav = document.createElement('div');
+    /** Inicializa o livro: carrega dados, constrói o sumário dinamicamente. */
+    const initializeBook = () => {
+        appState.totalChapters = bookData.parts.reduce((acc, part) => acc + part.chapters.length, 0);
+        document.title = bookData.title;
+        Object.assign(ui.book.title, { textContent: bookData.title });
+        Object.assign(ui.modal.title, { textContent: bookData.title });
+        Object.assign(ui.book.author, { textContent: bookData.author });
+        Object.assign(ui.book.year, { textContent: bookData.year });
+        Object.assign(ui.book.cover, { src: bookData.coverImage, alt: `Capa de ${bookData.title}` });
+        Object.assign(ui.book.description, { textContent: bookData.description });
+
+        ui.tocContainer.innerHTML = '';
+        const tocNav = document.createElement('nav');
         tocNav.className = 'flex justify-center border-b-2 ui-border mb-6';
         const tocContent = document.createElement('div');
-        
-        bookData.parts.forEach((part, partIndex) => {
-            if (part.chapters.length === 0 && bookData.parts.length === 1) return;
 
-            // Cria o botão da aba para cada "Parte" do livro
+        bookData.parts.forEach((part, partIndex) => {
+             if (part.chapters.length === 0 && bookData.parts.length === 1) return;
+
             const tabButton = document.createElement('button');
             tabButton.className = 'py-3 px-6 font-bold font-ui transition-colors duration-300 border-b-2 toc-tab';
             tabButton.textContent = part.partTitle;
             tabButton.onclick = () => {
                 document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-                document.querySelector(`.tab-content[data-part="${partIndex}"]`).classList.remove('hidden');
+                document.querySelector(`.tab-content[data-part="${partIndex}"]`)?.classList.remove('hidden');
                 document.querySelectorAll('.toc-tab').forEach(el => el.classList.remove('accent-bg'));
                 tabButton.classList.add('accent-bg');
             };
             tocNav.appendChild(tabButton);
 
-            // Cria o conteúdo com a lista de capítulos para cada parte
             const partContent = document.createElement('div');
             partContent.className = 'tab-content hidden';
             partContent.dataset.part = partIndex;
-            
-            if (part.chapters.length > 0) {
-                const chaptersList = document.createElement('ul');
-                chaptersList.className = 'space-y-4';
-                part.chapters.forEach((chapter, chapterIndex) => {
-                    const listItem = document.createElement('li');
-                    const link = document.createElement('a');
-                    link.href = '#';
-                    link.className = 'block p-4 rounded-lg ui-hover transition-colors duration-200 transform hover:-translate-x-1 shadow-md';
-                    link.innerHTML = `<span class="font-ui text-xs opacity-70">Capítulo ${chapterIndex + 1}</span><br><span class="font-bold">${chapter.title}</span>`;
-                    link.onclick = (e) => { e.preventDefault(); showChapter(partIndex, chapterIndex); };
-                    listItem.appendChild(link);
-                    chaptersList.appendChild(listItem);
-                });
-                partContent.appendChild(chaptersList);
-            } else {
-                partContent.innerHTML = '<p class="text-center opacity-70 py-10">Esta parte ainda não contém capítulos.</p>';
-            }
+            partContent.innerHTML = part.chapters.length > 0 ?
+                `<ul class="space-y-4">${part.chapters.map((chapter, chapterIndex) => {
+                    const info = calculateReadingInfo(chapter.content);
+                    return `<li><a href="#" class="block p-4 rounded-lg ui-hover transition-colors duration-200 transform hover:-translate-x-1 shadow-md" data-part="${partIndex}" data-chapter="${chapterIndex}">
+                        <div class="flex justify-between items-center">
+                            <div><span class="font-ui text-xs opacity-70">Capítulo ${chapterIndex + 1}</span><br><span class="font-bold">${chapter.title}</span></div>
+                            <span class="font-ui text-xs opacity-70">${info.minutes} min</span>
+                        </div>
+                    </a></li>`;
+                }).join('')}</ul>` :
+                '<p class="text-center opacity-70 py-10">Esta parte ainda não contém capítulos.</p>';
             tocContent.appendChild(partContent);
         });
-
+        
         if (tocNav.children.length > 0) {
-            ui.tocContainer.appendChild(tocNav);
-            ui.tocContainer.appendChild(tocContent);
+            ui.tocContainer.append(tocNav, tocContent);
             document.querySelector('.tab-content')?.classList.remove('hidden');
             document.querySelector('.toc-tab')?.classList.add('accent-bg');
         }
-        
+
         loadProgress();
-        updateProgressUI();
+        updateGlobalProgressUI();
     };
-    
-    /**
-     * Configura todos os listeners de eventos da aplicação.
-     */
+
+    /** Cria dinamicamente os botões do painel de configurações. */
+    const createSettingsButtons = () => {
+        Object.values(ui.settings).forEach(container => { if (container.id?.includes('options')) container.innerHTML = ''; });
+
+        const createButton = (config, settingName) => {
+            const button = document.createElement('button');
+            button.className = `w-12 h-12 rounded-full border-2 ui-border ui-hover font-ui font-bold flex items-center justify-center transition-all duration-300`;
+            button.textContent = config.name;
+            button.dataset.setting = settingName;
+            button.dataset.value = config.id;
+            button.onclick = () => { appState.appSettings[settingName] = config.id; applySettings(); saveSettings(); };
+            return button;
+        };
+        
+        settingsConfig.themes.forEach(theme => {
+            const button = createButton(theme, 'theme');
+            button.className = `w-12 h-12 rounded-full border-2 border-transparent ui-hover transition-all duration-300 ring-offset-2 ring-offset-[var(--theme-bg)]`;
+            button.style.backgroundColor = theme.color;
+            ui.settings.themeOptions.appendChild(button);
+        });
+        
+        settingsConfig.fontSizes.forEach(s => ui.settings.fontSizeOptions.appendChild(createButton(s, 'fontSize')));
+        settingsConfig.lineHeights.forEach(h => ui.settings.lineHeightOptions.appendChild(createButton(h, 'lineHeight')));
+        settingsConfig.fontFamilies.forEach(f => ui.settings.fontFamilyOptions.appendChild(createButton(f, 'fontFamily')));
+    };
+
+    //================================================================================
+    // GERENCIADORES DE EVENTOS (LISTENERS)
+    //================================================================================
+
+    /** Configura todos os listeners de eventos da aplicação. */
     const setupEventListeners = () => {
+        // Cliques em botões e links
         ui.buttons.continueReading.addEventListener('click', () => {
             const { part, chapter } = ui.buttons.continueReading.dataset;
-            showChapter(parseInt(part), parseInt(chapter));
+            showChapter(parseInt(part), parseInt(chapter), { restoreScroll: true });
         });
-        
+        ui.tocContainer.addEventListener('click', (e) => {
+            const link = e.target.closest('a');
+            if (link) {
+                e.preventDefault();
+                const { part, chapter } = link.dataset;
+                showChapter(parseInt(part), parseInt(chapter));
+            }
+        });
         ui.buttons.back.addEventListener('click', showCover);
-        
         ui.buttons.prev.addEventListener('click', () => {
-            const prev = findPrevChapter(currentProgress.part, currentProgress.chapter);
-            if (prev) showChapter(prev.part, prev.chapter, 'prev');
+            const prev = findPrevChapter(appState.currentProgress.part, appState.currentProgress.chapter);
+            if (prev) showChapter(prev.part, prev.chapter, { direction: 'prev' });
         });
-        
         ui.buttons.next.addEventListener('click', () => {
-            const next = findNextChapter(currentProgress.part, currentProgress.chapter);
-            if (next) showChapter(next.part, next.chapter, 'next');
+            const next = findNextChapter(appState.currentProgress.part, appState.currentProgress.chapter);
+            if (next) showChapter(next.part, next.chapter, { direction: 'next' });
         });
-        
+        ui.buttons.backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Eventos de Scroll
+        let scrollTimeout;
+        window.addEventListener('scroll', () => {
+            const isChapterVisible = !ui.chapterView.classList.contains('view-hidden');
+            if (!isChapterVisible) {
+                ui.header.classList.remove('header-hidden');
+                return;
+            }
+            // Lógica para esconder header
+            ui.header.classList.toggle('header-hidden', window.scrollY > 200 && window.scrollY > appState.lastScrollY);
+            appState.lastScrollY = window.scrollY;
+            ui.buttons.backToTop.classList.toggle('hidden', window.scrollY < window.innerHeight / 2);
+            
+            // Lógica para barra de progresso do capítulo
+            const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (window.scrollY / scrollableHeight) * 100;
+            ui.chapter.progress.style.width = `${scrolled}%`;
+            
+            // Debounce para salvar progresso de scroll
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(saveProgress, 250);
+        }, { passive: true });
+
+        // Navegação por Teclado
+        document.addEventListener('keydown', (e) => {
+            const isChapterVisible = !ui.chapterView.classList.contains('view-hidden');
+            if (!isChapterVisible || appState.isSettingsOpen) return;
+            if (e.key === 'ArrowRight') ui.buttons.next.click();
+            if (e.key === 'ArrowLeft') ui.buttons.prev.click();
+        });
+
+        // Navegação por Gestos (Swipe)
+        ui.chapterView.addEventListener('touchstart', e => { appState.touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        ui.chapterView.addEventListener('touchend', e => {
+            appState.touchEndX = e.changedTouches[0].screenX;
+            const swipeDistance = appState.touchEndX - appState.touchStartX;
+            if (Math.abs(swipeDistance) > 50) { // Threshold de 50px
+                if (swipeDistance < 0) ui.buttons.next.click(); // Swipe para Esquerda
+                else ui.buttons.prev.click(); // Swipe para Direita
+            }
+        });
+
+        // Modal de Finalização
         ui.buttons.finish.addEventListener('click', () => {
             ui.modal.container.classList.remove('hidden');
-            setTimeout(() => {
-                ui.modal.container.querySelector('div').classList.remove('scale-95', 'opacity-0');
-            }, 10);
+            setTimeout(() => ui.modal.container.querySelector('div').classList.remove('scale-95', 'opacity-0'), 10);
         });
-        
         ui.buttons.closeModal.addEventListener('click', () => {
             const modal = ui.modal.container.querySelector('div');
             modal.classList.add('scale-95', 'opacity-0');
@@ -1028,72 +1087,36 @@ A história não terminou ali. Só ganhou outro passo — mais incerto, mais hum
             }, 300);
         });
         
-        ui.buttons.backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        
-        // Listeners do painel de configurações
+        // Configurações e Tela Cheia
         ui.buttons.settings.addEventListener('click', () => toggleSettingsPanel(true));
         ui.buttons.closeSettings.addEventListener('click', () => toggleSettingsPanel(false));
         ui.settings.overlay.addEventListener('click', () => toggleSettingsPanel(false));
-        
-        // Listeners de tela cheia
-        ui.fullscreen.toggle.addEventListener('click', toggleFullScreen);
-        document.addEventListener('fullscreenchange', updateFullscreenIcon);
-
-        // Listener de rolagem para esconder/mostrar o cabeçalho
-        window.addEventListener('scroll', () => {
-            const chapterViewIsVisible = !ui.chapterView.classList.contains('view-hidden');
-            if (!chapterViewIsVisible) {
-                ui.header.classList.remove('header-hidden');
-                return;
-            }
-            if (window.scrollY > 200 && window.scrollY > lastScrollY) {
-                ui.header.classList.add('header-hidden');
-            } else {
-                ui.header.classList.remove('header-hidden');
-            }
-            lastScrollY = window.scrollY;
-            ui.buttons.backToTop.classList.toggle('hidden', window.scrollY < window.innerHeight / 2);
+        ui.fullscreen.toggle.addEventListener('click', () => {
+             if (!document.fullscreenElement) ui.html.requestFullscreen().catch(err => console.error(err));
+             else document.exitFullscreen();
+        });
+        document.addEventListener('fullscreenchange', () => {
+            const isFs = !!document.fullscreenElement;
+            ui.fullscreen.enterIcon.classList.toggle('hidden', isFs);
+            ui.fullscreen.exitIcon.classList.toggle('hidden', !isFs);
+            ui.body.classList.toggle('fullscreen-immersive', isFs);
         });
     };
 
-    /**
-     * Gera os botões de opção no painel de configurações.
-     */
-    const createSettingsButtons = () => {
-        settingsConfig.themes.forEach(theme => {
-            const button = document.createElement('button');
-            button.className = `w-12 h-12 rounded-full border-2 border-transparent ui-hover transition-all duration-300 ring-offset-2 ring-offset-[var(--theme-bg)]`;
-            button.style.backgroundColor = theme.color;
-            button.dataset.setting = 'theme';
-            button.dataset.value = theme.id;
-            button.onclick = () => { appSettings.theme = theme.id; applySettings(); saveSettings(); };
-            ui.settings.themeOptions.appendChild(button);
-        });
-        settingsConfig.fontSizes.forEach(size => {
-            const button = document.createElement('button');
-            button.className = `w-12 h-12 rounded-full border-2 ui-border ui-hover font-ui font-bold flex items-center justify-center transition-all duration-300`;
-            button.textContent = size.name;
-            button.dataset.setting = 'fontSize';
-            button.dataset.value = size.id;
-            button.onclick = () => { appSettings.fontSize = size.id; applySettings(); saveSettings(); };
-            ui.settings.fontSizeOptions.appendChild(button);
-        });
-        settingsConfig.lineHeights.forEach(height => {
-            const button = document.createElement('button');
-            button.className = `w-12 h-12 rounded-full border-2 ui-border ui-hover font-ui font-bold flex items-center justify-center transition-all duration-300`;
-            button.textContent = height.name;
-            button.dataset.setting = 'lineHeight';
-            button.dataset.value = height.id;
-            button.onclick = () => { appSettings.lineHeight = height.id; applySettings(); saveSettings(); };
-            ui.settings.lineHeightOptions.appendChild(button);
-        });
-    };
+    //================================================================================
+    // PONTO DE ENTRADA DA APLICAÇÃO
+    //================================================================================
     
-    // Ponto de entrada da aplicação
-    loadSettings();
-    createSettingsButtons();
-    initializeBook();
-    setupEventListeners();
+    /** Função principal que inicializa a aplicação. */
+    const main = () => {
+        loadGoogleFonts();
+        loadSettings();
+        createSettingsButtons();
+        initializeBook();
+        setupEventListeners();
+    };
+
+    main();
 });
     </script>
 </body>
