@@ -706,7 +706,7 @@ A história não terminou ali. Só ganhou outro passo — mais incerto, mais hum
             const clearProgress = () => localStorage.removeItem(STORAGE_KEY_PROGRESS);
 
             const loadProgress = () => {
-                const saved = localStorage.getItem(STORAGE_KEY_PROGRESS);
+                const saved = localStorage.parse(localStorage.getItem(STORAGE_KEY_PROGRESS));
                 if (saved) {
                     const progress = JSON.parse(saved);
                     if (progress.part !== null && progress.chapter !== null && bookData.parts[progress.part]?.chapters[progress.chapter]) {
@@ -766,6 +766,11 @@ A história não terminou ali. Só ganhou outro passo — mais incerto, mais hum
                 }
                 return null;
             };
+
+            const formatContent = (content) => {
+                const paragraphs = content.split('\n\n');
+                return paragraphs.map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+            };
             
             const showChapter = (partIndex, chapterIndex, direction = 'next') => {
                 const chapter = bookData.parts?.[partIndex]?.chapters?.[chapterIndex];
@@ -780,7 +785,7 @@ A história não terminou ali. Só ganhou outro passo — mais incerto, mais hum
                 }
 
                 ui.chapter.title.textContent = chapter.title;
-                ui.chapter.content.innerHTML = chapter.content;
+                ui.chapter.content.innerHTML = formatContent(chapter.content);
                 ui.locationTitle.textContent = chapter.title;
                 
                 const next = findNextChapter(partIndex, chapterIndex);
