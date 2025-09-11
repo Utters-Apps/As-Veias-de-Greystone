@@ -179,13 +179,8 @@
     </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-    /**
-     * Objeto principal que contém todos os dados do livro.
-     * O conteúdo dos capítulos agora usa template literals (crases) para permitir
-     * textos com múltiplas linhas e parágrafos vazios.
-     */
-    const bookData = {
+        document.addEventListener('DOMContentLoaded', () => {
+            const bookData = {
                 title: "As Veias de Greystone",
                 author: "Gustavo F. P.",
                 year: 2025,
@@ -197,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         chapters: [
                             { 
                                 title: "Capítulo 1: Quando a Noite Respira", 
-                                content: `Greystone era uma cidade estranha.
+                                content: `<p>Greystone era uma cidade estranha.
 \n\n
 De dia, parecia normal — prédios baixos, ruas apertadas, gente correndo pra trabalhar ou voltando cansada demais pra reparar em quem passava. Mas à noite, a cidade mudava. Os becos ganhavam uma vida própria, o vento arrastava lixo pelas calçadas, e cada esquina parecia esconder alguém observando. Não era medo aberto, era um medo silencioso, pesado, que todo mundo fingia não sentir.
 \n\n
@@ -260,8 +255,8 @@ Willow riu fraco, cansado. Era por isso que doía tanto.
 O que nenhum dos dois percebeu foi a sombra parada na janela do quarto de Jack, observando a cena lá fora. Alguém estava lá desde o começo, imóvel, como se fosse parte da escuridão. Os olhos brilhavam em vermelho puro, e um sorriso fino se abriu no rosto oculto.
 \n\n
 O vento soprou forte entre os becos, e por um instante parecia que a cidade inteira prendeu a respiração.
-<br>
-— Eles não fazem ideia do que está vindo… — murmurou a voz arrastada, que só o silêncio ouviu.` 
+\n\n
+— Eles não fazem ideia do que está vindo… — murmurou a voz arrastada, que só o silêncio ouviu.</p>` 
                             },
                             { 
                                 title: "Capítulo 2: A Herança e o Sangue", 
